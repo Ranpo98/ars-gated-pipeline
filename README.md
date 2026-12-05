@@ -52,7 +52,7 @@ Dependency installation may contact a package index. The tests and stress cases 
 
 ## Live run
 
-Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in `.env`. The example disables SDK tracing. `ARS_MODEL` can override the default `gpt-5.5` in `ars_port/config.py`. `ARS_REASONING_EFFORT` (for example `medium`) sets the reasoning effort for reasoning models; when it is set, the per-agent temperature is not sent. `S2_API_KEY` is optional.
+Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in `.env`. The example disables SDK tracing. `ARS_MODEL` can override the default `gpt-5.5` in `ars_port/config.py`. `ARS_REASONING_EFFORT` (for example `medium`) sets the reasoning effort for reasoning models; when it is set, the per-agent temperature is not sent. `ARS_OMIT_TEMPERATURE=1` leaves out the temperature for models that do not accept one. Other providers can be used through the SDK LiteLLM extension (`pip install "openai-agents[litellm]"`), for example `ARS_MODEL=litellm/anthropic/<model>` with `ANTHROPIC_API_KEY` set. `S2_API_KEY` is optional.
 
 Windows
 

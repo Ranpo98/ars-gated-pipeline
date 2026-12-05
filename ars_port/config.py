@@ -23,6 +23,10 @@ class Settings:
     reasoning_effort: str | None = field(
         default_factory=lambda: os.getenv("ARS_REASONING_EFFORT") or None
     )
+    # Set ARS_OMIT_TEMPERATURE=1 for models that reject a custom temperature
+    omit_temperature: bool = field(
+        default_factory=lambda: os.getenv("ARS_OMIT_TEMPERATURE", "") in ("1", "true", "yes")
+    )
     s2_api_key: str | None = field(default_factory=lambda: os.getenv("S2_API_KEY") or None)
     s2_base_url: str = "https://api.semanticscholar.org/graph/v1"
     # Score-trajectory regression threshold (per-dimension delta, 1-5 scale)

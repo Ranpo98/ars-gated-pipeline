@@ -50,7 +50,7 @@ class AgentSpec:
                 kwargs["model_settings"] = ModelSettings(
                     reasoning=Reasoning(effort=s.reasoning_effort)
                 )
-            else:
+            elif not s.omit_temperature:
                 kwargs["model_settings"] = ModelSettings(temperature=self.temperature)
         return Agent(**kwargs)
 
