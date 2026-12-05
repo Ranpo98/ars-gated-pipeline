@@ -10,6 +10,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
+if sys.version_info < (3, 10):
+    sys.exit(f"Python 3.10 or newer is required (found {sys.version.split()[0]}). "
+             "On Windows, run for example: py -3.11 scripts/run_all.py")
+
 
 def run(args: list[str]) -> None:
     subprocess.run(args, cwd=ROOT, check=True)
