@@ -68,7 +68,7 @@ Linux
 
 Without `OPENAI_API_KEY`, `plan` uses stub artifacts. A live run calls the model and queries Semantic Scholar for each bibliography entry at both integrity stages.
 
-## Results of one live run
+## Results of the live runs
 
 On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, on the same topic and the same code. The topic was "How stable are leaderboard rankings of LLM agents on machine learning engineering tasks when the backbone model is swapped?" No `S2_API_KEY` was set. The agent outputs, the stage summary and per-call token counts are in `live_runs/2026-12-05/`.
 
