@@ -1,0 +1,89 @@
+# Academic research pipeline sample
+
+This repository ports Cheng-I Wu's Academic Research Skills, a Claude Code skill pack, into a Python research pipeline built with openai-agents-python. It does not need the original runtime. Python fixes the order of work and computes gate decisions from structured reports and citation results. The rules are deterministic and can be tested offline. They still depend on the quality of agent reports and citation lookup results.
+
+## How a full run works
+
+The registry holds 38 roles. A full run calls only the roles in this path. Each named role runs in a separate SDK `Runner.run` call.
+
+```text
+topic
+  -> research_question -> research_architect -> bibliography -> synthesis
+  -> draft_writer
+  -> Stage 2.5 integrity_verification -> citation check -> failure modes -> integrity verdict
+  -> five reviewers -> editorial_synthesizer -> editorial decision
+  -> zero to two rounds of draft_writer -> revision_coach -> five reviewers -> editorial_synthesizer
+  -> Stage 4.5 fresh integrity_verification -> citation check -> failure modes -> zero issue verdict
+  -> formatter -> Python text check
+  -> Stage 6 summary and reproducibility record
+```
+
+The five reviewers are the editor in chief, methodology reviewer, domain reviewer, perspective reviewer, and devil's advocate reviewer. Python takes the strictest of their recommendations, the weighted score decision, and the editorial roadmap. A normal gate failure stops the remaining stages and produces a Stage 6 summary. The formatter may change whitespace only.
+
+## Five featured safeguards
+
+| Safeguard | What it checks | Code | Offline tests |
+| --- | --- | --- | --- |
+| Citation verification | Looks up bibliography titles and checks title similarity. Missing keys and unverified entries block the integrity gate. | `ars_port/mechanisms/citation_verification.py`, `CitationVerifier.verify` and `decide_match`; `ars_port/gates.py`, `check_citations` | `tests/test_citation_verification.py` and `tests/test_gates.py` |
+| Integrity verdict | Counts reported findings and citation findings. Stage 2.5 allows minor notes. Stage 4.5 requires no findings. | `ars_port/mechanisms/integrity_gate.py`, `integrity_verdict`; `ars_port/gates.py`, `integrity_input` | `tests/test_integrity_gate.py`, `tests/test_gates.py`, `tests/test_pipeline.py` |
+| Seven failure modes | Tracks M1 through M7. Suspected modes block. Missing evidence blocks for M1, M3, M5, and M6. | `ars_port/mechanisms/failure_modes.py`, `FailureModeChecklist.is_blocked`; `ars_port/gates.py`, `apply_failure_modes` | `tests/test_failure_modes.py` and `tests/test_gates.py` |
+| Anti-sycophancy rules | Scores rebuttals and compares review scores. The full pipeline records score changes and uses an early stop rule. | `ars_port/mechanisms/anti_sycophancy.py`, `DevilsAdvocateLedger.receive_rebuttal`, `score_regression`, `early_stop_ok` | `tests/test_anti_sycophancy.py` |
+| Reproducibility record | Hashes prompts and a material list, then checks the record and its required uncertainty statement. | `ars_port/mechanisms/repro_lock.py`, `ReproLock.build` and `lint_repro_lock` | `tests/test_repro_lock.py` |
+
+These are five mechanism groups, not every check in the repository. Writer input markers, state transitions, the editorial decision, and the formatter text comparison have separate Python checks. The first three groups can block a full run. The rebuttal scoring method is tested but is not called by the full pipeline. Score regression is logged, not blocked. The reproducibility check runs at Stage 6 and cannot stop a run.
+
+## Quick start
+
+Use Python 3.10 or newer. Each command creates a local `.venv` if needed, installs `requirements.txt`, runs pytest, and runs six offline stress cases.
+
+Windows
+
+```powershell
+py -3 scripts/run_all.py
+```
+
+Linux
+
+```bash
+python3 scripts/run_all.py
+```
+
+Dependency installation may contact a package index. The tests and stress cases need no API key. Stress uses the real SDK runner with a local fake model and an offline citation fixture. It includes a changed title that passes and exposes a known limit.
+
+## Live run
+
+Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in `.env`. The example disables SDK tracing. `ARS_MODEL` can override the default `gpt-5.5` in `ars_port/config.py`. `S2_API_KEY` is optional.
+
+Windows
+
+```powershell
+.\.venv\Scripts\python.exe -m ars_port.cli plan "Your research topic"
+```
+
+Linux
+
+```bash
+./.venv/bin/python -m ars_port.cli plan "Your research topic"
+```
+
+Without `OPENAI_API_KEY`, `plan` uses stub artifacts. A live run calls the model and queries Semantic Scholar for each bibliography entry at both integrity stages. No live result is included here.
+
+## Results of one live run
+
+To be added
+
+## Limits
+
+- The bibliography agent has no search tool. Its literature output alone does not establish that a source exists.
+- Citation checking reads bibliography entries and `cited_keys`. It does not extract citations from draft prose or compare a body claim with its source.
+- Title similarity uses a 0.70 threshold. A changed claim can retain a similar title and pass. Year breaks ties but is not validated. Authors and DOI are not checked in the full pipeline. The DOI mismatch branch is only in the standalone matcher.
+- An unavailable Semantic Scholar lookup counts as unverified and blocks. There is no web search fallback.
+- The integrity and failure mode rules evaluate agent reports. A false clean report can pass. The word overlap helper is tested but not wired into the pipeline.
+- Writer and reviewer calls are separate. A marker check blocks known rubric phrases in writer input, but it cannot prove that every possible leak is absent.
+- Live LLM output is not byte reproducible. The Stage 6 record stores configuration hashes, not a replay guarantee. Model or schema exceptions can end a run before that summary.
+
+## Provenance
+
+Based on Academic Research Skills by Cheng-I Wu (CC BY-NC 4.0). I designed the port, the gates and the tests, and implemented them with the help of AI coding assistants.
+
+See `NOTICE.md` for changes and `LICENSE` for license terms.
