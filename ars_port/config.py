@@ -19,6 +19,10 @@ class Settings:
         default_factory=lambda: os.getenv("OPENAI_API_KEY")
     )
     model: str = field(default_factory=lambda: os.getenv("ARS_MODEL", "gpt-5.5"))
+    # Optional reasoning effort for reasoning models (e.g. "low", "medium", "high")
+    reasoning_effort: str | None = field(
+        default_factory=lambda: os.getenv("ARS_REASONING_EFFORT") or None
+    )
     s2_api_key: str | None = field(default_factory=lambda: os.getenv("S2_API_KEY") or None)
     s2_base_url: str = "https://api.semanticscholar.org/graph/v1"
     # Score-trajectory regression threshold (per-dimension delta, 1-5 scale)

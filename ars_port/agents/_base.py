@@ -13,6 +13,7 @@ from ..config import get_settings
 
 try:
     from agents import Agent, ModelSettings
+    from openai.types.shared import Reasoning
 
     _HAS_SDK = True
 except Exception:  # pragma: no cover
@@ -44,7 +45,13 @@ class AgentSpec:
         if self.output_type is not None:
             kwargs["output_type"] = self.output_type
         if ModelSettings is not None:
-            kwargs["model_settings"] = ModelSettings(temperature=self.temperature)
+            if s.reasoning_effort:
+                # Reasoning models take an effort level and do not accept a custom temperature
+                kwargs["model_settings"] = ModelSettings(
+                    reasoning=Reasoning(effort=s.reasoning_effort)
+                )
+            else:
+                kwargs["model_settings"] = ModelSettings(temperature=self.temperature)
         return Agent(**kwargs)
 
 

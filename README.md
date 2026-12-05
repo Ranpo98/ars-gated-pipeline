@@ -52,7 +52,7 @@ Dependency installation may contact a package index. The tests and stress cases 
 
 ## Live run
 
-Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in `.env`. The example disables SDK tracing. `ARS_MODEL` can override the default `gpt-5.5` in `ars_port/config.py`. `S2_API_KEY` is optional.
+Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in `.env`. The example disables SDK tracing. `ARS_MODEL` can override the default `gpt-5.5` in `ars_port/config.py`. `ARS_REASONING_EFFORT` (for example `medium`) sets the reasoning effort for reasoning models; when it is set, the per-agent temperature is not sent. `S2_API_KEY` is optional.
 
 Windows
 
