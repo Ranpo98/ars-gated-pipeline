@@ -1,0 +1,72 @@
+{
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "category": "A — Citation existence",
+   "severity": "MEDIUM",
+   "detail": "demsar2006: NOT_FOUND; huang2023: NOT_FOUND; kendall1945: NOT_FOUND; openai2024: NOT_FOUND. These are gate results: no independently retrieved record establishing a metadata match was available for any of the four. All four in-text keys resolve to consistent entries in the supplied bibliography. NOT_FOUND here does not mean that a search returned no hits or that a citation was fabricated. [MATERIAL GAP] Resolve the four supplied identifiers or URLs and record the metadata comparisons.",
+   "locator": "References; bibliography annotation notes, step 3"
+  },
+  {
+   "category": "B/E — Citation context and claim veracity",
+   "severity": "MEDIUM",
+   "detail": "UNVERIFIABLE_ACCESS for the four source attributions. The draft uses Huang for candidate tasks, OpenAI for discovery, Demšar for task pairing, and Kendall for handling ties. Those uses match the supplied annotations, and none of the citations is offered as evidence of an observed reversal. [MATERIAL GAP] Check the relevant passages or page content against those specific attributions; an identifier match alone will not close this check.",
+   "locator": "§2, opening paragraph; §4, tau-b paragraph"
+  },
+  {
+   "category": "C/E — Data and analytical claims",
+   "severity": "NONE",
+   "detail": "No empirical scores, agreement estimates, or completed runs are reported, so there are no numerical results to reconcile. VERIFIED by expansion of the definitions: summing the signed task contributions in §5 gives D(c) − D(b) with the scaffold order held fixed. This verifies the identity, not the occurrence of a reversal.",
+   "locator": "Abstract; §4, definition of A; §5, final paragraph"
+  },
+  {
+   "category": "D — Verbatim overlap",
+   "severity": "MEDIUM",
+   "detail": "No unquoted run of at least 20 identical words was identified between the draft prose and the supplied annotation notes. [MATERIAL GAP] The cited source texts were not available for comparison. A source-level plagiarism clearance cannot be issued from the annotations alone.",
+   "locator": "§§1–6; bibliography annotation notes"
+  },
+  {
+   "category": "E — Scope of the evidence claim",
+   "severity": "NONE",
+   "detail": "VERIFIED against the supplied materials: the packet contains no extracted crossed score table. The draft correctly limits its claim to the absence of a verified comparison here; it does not claim that the literature contains none. The planned searches and runs are described as future work.",
+   "locator": "Abstract; §2, final paragraph; §6, final paragraph"
+  },
+  {
+   "category": "Protocol reproducibility",
+   "severity": "MINOR",
+   "detail": "Before evaluation, add the interval confidence level, construction method, and simultaneity family to the freeze list. State whether coverage is simultaneous only for the two backbone-specific gaps of one scaffold pair or across all comparisons screened for reversals. The distinction affects what a reported set of supported reversals means.",
+   "locator": "§3, pre-evaluation freeze list; §5, reversal decision rule"
+  }
+ ],
+ "failure_mode_log": [
+  {
+   "mode": "M1",
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "mode": "M2",
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "mode": "M3",
+   "status": "CLEAR"
+  },
+  {
+   "mode": "M4",
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "mode": "M5",
+   "status": "CLEAR"
+  },
+  {
+   "mode": "M6",
+   "status": "CLEAR"
+  },
+  {
+   "mode": "M7",
+   "status": "CLEAR"
+  }
+ ],
+ "stage": "pre-review"
+}

@@ -1,5 +1,8 @@
-openai-agents>=0.17.0
+# Versions used for the live runs in the README. openai 2.54 broke usage parsing in openai-agents 0.17.2.
+openai-agents==0.17.2
+openai==2.37.0
 httpx>=0.27
 pydantic>=2.7
 python-dotenv>=1.0
 pytest>=8.0
+# Optional, for non-OpenAI models: pip install "openai-agents[litellm]==0.17.2" "openai==2.37.0"

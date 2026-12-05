@@ -120,6 +120,10 @@ def detect_verbatim(
 # 5-dimension scoring rubric weights + editorial decision mapping
 # Weights: Originality 20% / Methodology 25% / Evidence 25% / Coherence 15% / Writing 15%
 RUBRIC_WEIGHTS = (0.20, 0.25, 0.25, 0.15, 0.15)
+EditorialDecision = Literal["Accept", "Minor", "Major", "Reject"]
+DECISION_THRESHOLDS: tuple[tuple[int, EditorialDecision], ...] = (
+    (80, "Accept"), (65, "Minor"), (50, "Major"),
+)
 
 
 def weighted_rubric_score(
@@ -143,14 +147,11 @@ def weighted_rubric_score(
     return round(sum(v * w for v, w in zip(vals, RUBRIC_WEIGHTS)), 2)
 
 
-def decision_from_score(score: float) -> Literal["Accept", "Minor", "Major", "Reject"]:
+def decision_from_score(score: float) -> EditorialDecision:
     """>=80 Accept / 65-79 Minor / 50-64 Major / <50 Reject."""
-    if score >= 80:
-        return "Accept"
-    if score >= 65:
-        return "Minor"
-    if score >= 50:
-        return "Major"
+    for minimum, decision in DECISION_THRESHOLDS:
+        if score >= minimum:
+            return decision
     return "Reject"
 
 

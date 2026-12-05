@@ -1,0 +1,410 @@
+{
+ "citations": [
+  {
+   "key": "chan2024mlebench",
+   "title": "MLE-bench: Evaluating machine learning agents on machine learning engineering",
+   "authors": [
+    "Chan, J. S.",
+    "Chowdhury, N.",
+    "Jaffe, O.",
+    "Aung, J.",
+    "Sherburn, D.",
+    "Mays, E.",
+    "Starace, G.",
+    "Liu, K.",
+    "Maksin, L.",
+    "Patwardhan, T.",
+    "Weng, L.",
+    "Mądry, A."
+   ],
+   "year": 2024,
+   "doi": "10.48550/arXiv.2410.07095",
+   "venue": "arXiv preprint; reported as accepted at ICLR 2025 (venue to be verified)",
+   "evidence_level": "Primary benchmark specification (testbed definition, grading, medal thresholds, scaffold comparisons)",
+   "contamination_signal": false
+  },
+  {
+   "key": "huang2024mlagentbench",
+   "title": "MLAgentBench: Evaluating language agents on machine learning experimentation",
+   "authors": [
+    "Huang, Q.",
+    "Vora, J.",
+    "Liang, P.",
+    "Leskovec, J."
+   ],
+   "year": 2024,
+   "doi": "10.48550/arXiv.2310.03302",
+   "venue": "Proceedings of the 41st International Conference on Machine Learning (ICML 2024); preprint 2023",
+   "evidence_level": "Primary benchmark specification (secondary testbed; MLAB/ReAct-style scaffold)",
+   "contamination_signal": false
+  },
+  {
+   "key": "jiang2025aide",
+   "title": "AIDE: AI-driven exploration in the space of code",
+   "authors": [
+    "Jiang, Z.",
+    "Schmidt, D.",
+    "Srikanth, D.",
+    "Xu, D.",
+    "Kaplan, I.",
+    "Jacenko, D.",
+    "Wu, Y."
+   ],
+   "year": 2025,
+   "doi": "10.48550/arXiv.2502.13138",
+   "venue": "arXiv preprint",
+   "evidence_level": "Primary scaffold description (tree-search scaffold); not peer-reviewed",
+   "contamination_signal": true
+  },
+  {
+   "key": "wang2024openhands",
+   "title": "OpenHands: An open platform for AI software developers as generalist agents",
+   "authors": [
+    "Wang, X.",
+    "Li, B.",
+    "Song, Y.",
+    "Xu, F. F.",
+    "Tang, X.",
+    "Zhuge, M.",
+    "Pan, J.",
+    "et al.",
+    "Neubig, G."
+   ],
+   "year": 2024,
+   "doi": "10.48550/arXiv.2407.16741",
+   "venue": "arXiv preprint; reported as accepted at ICLR 2025 (venue to be verified)",
+   "evidence_level": "Primary scaffold/platform description (general coding-agent scaffold)",
+   "contamination_signal": false
+  },
+  {
+   "key": "yao2023react",
+   "title": "ReAct: Synergizing reasoning and acting in language models",
+   "authors": [
+    "Yao, S.",
+    "Zhao, J.",
+    "Yu, D.",
+    "Du, N.",
+    "Shafran, I.",
+    "Narasimhan, K.",
+    "Cao, Y."
+   ],
+   "year": 2023,
+   "doi": "10.48550/arXiv.2210.03629",
+   "venue": "International Conference on Learning Representations (ICLR 2023)",
+   "evidence_level": "Foundational scaffold design (peer-reviewed)",
+   "contamination_signal": false
+  },
+  {
+   "key": "guo2024dsagent",
+   "title": "DS-Agent: Automated data science by empowering large language models with case-based reasoning",
+   "authors": [
+    "Guo, S.",
+    "Deng, C.",
+    "Wen, Y.",
+    "Chen, H.",
+    "Chang, Y.",
+    "Wang, J."
+   ],
+   "year": 2024,
+   "doi": "10.48550/arXiv.2402.17453",
+   "venue": "Proceedings of the 41st International Conference on Machine Learning (ICML 2024)",
+   "evidence_level": "Candidate ML-engineering scaffold (peer-reviewed); inclusion is conditional on re-implementability",
+   "contamination_signal": false
+  },
+  {
+   "key": "yang2024sweagent",
+   "title": "SWE-agent: Agent-computer interfaces enable automated software engineering",
+   "authors": [
+    "Yang, J.",
+    "Jimenez, C. E.",
+    "Wettig, A.",
+    "Lieret, K.",
+    "Yao, S.",
+    "Narasimhan, K.",
+    "Press, O."
+   ],
+   "year": 2024,
+   "doi": "10.48550/arXiv.2405.15793",
+   "venue": "Advances in Neural Information Processing Systems 37 (NeurIPS 2024)",
+   "evidence_level": "Out-of-domain comparison only (interface-design effects on agent performance)",
+   "contamination_signal": false
+  },
+  {
+   "key": "kapoor2024agentsmatter",
+   "title": "AI agents that matter",
+   "authors": [
+    "Kapoor, S.",
+    "Stroebl, B.",
+    "Siegel, Z. S.",
+    "Nadgir, N.",
+    "Narayanan, A."
+   ],
+   "year": 2024,
+   "doi": "10.48550/arXiv.2407.01502",
+   "venue": "arXiv preprint",
+   "evidence_level": "Methodological critique of agent evaluation practice (relevant to SQ4); not peer-reviewed as cited",
+   "contamination_signal": true
+  },
+  {
+   "key": "madaan2024variance",
+   "title": "Quantifying variance in evaluation benchmarks",
+   "authors": [
+    "Madaan, L.",
+    "Singh, A. K.",
+    "Schaeffer, R.",
+    "Poulton, A.",
+    "Koyejo, S.",
+    "Stenetorp, P.",
+    "Narang, S.",
+    "Hupkes, D."
+   ],
+   "year": 2024,
+   "doi": "10.48550/arXiv.2406.10229",
+   "venue": "arXiv preprint",
+   "evidence_level": "Empirical study of seed and benchmark variance in LLM evaluation; not peer-reviewed as cited",
+   "contamination_signal": true
+  },
+  {
+   "key": "miller2024errorbars",
+   "title": "Adding error bars to evals: A statistical approach to language model evaluations",
+   "authors": [
+    "Miller, E."
+   ],
+   "year": 2024,
+   "doi": "10.48550/arXiv.2411.00640",
+   "venue": "arXiv preprint",
+   "evidence_level": "Statistical-methods guidance (clustered SEs, paired comparisons, power); not peer-reviewed",
+   "contamination_signal": true
+  },
+  {
+   "key": "biderman2024lessons",
+   "title": "Lessons from the trenches on reproducible evaluation of language models",
+   "authors": [
+    "Biderman, S.",
+    "Schoelkopf, H.",
+    "Sutawika, L.",
+    "et al."
+   ],
+   "year": 2024,
+   "doi": "10.48550/arXiv.2405.14782",
+   "venue": "arXiv preprint",
+   "evidence_level": "Reproducibility practice guidance; not peer-reviewed as cited",
+   "contamination_signal": true
+  },
+  {
+   "key": "bouthillier2021variance",
+   "title": "Accounting for variance in machine learning benchmarks",
+   "authors": [
+    "Bouthillier, X.",
+    "Delaunay, P.",
+    "Bronzi, M.",
+    "Trofimov, A.",
+    "Nichyporuk, B.",
+    "et al.",
+    "Vincent, P."
+   ],
+   "year": 2021,
+   "doi": "10.48550/arXiv.2103.03098",
+   "venue": "Proceedings of Machine Learning and Systems (MLSys 2021)",
+   "evidence_level": "Empirical/methodological, peer-reviewed (variance sources and how many seeds are needed)",
+   "contamination_signal": false
+  },
+  {
+   "key": "agarwal2021precipice",
+   "title": "Deep reinforcement learning at the edge of the statistical precipice",
+   "authors": [
+    "Agarwal, R.",
+    "Schwarzer, M.",
+    "Castro, P. S.",
+    "Courville, A.",
+    "Bellemare, M. G."
+   ],
+   "year": 2021,
+   "doi": "10.48550/arXiv.2108.13264",
+   "venue": "Advances in Neural Information Processing Systems 34 (NeurIPS 2021)",
+   "evidence_level": "Methodological, peer-reviewed (few-run evaluation, stratified bootstrap CIs, probability of improvement)",
+   "contamination_signal": false
+  },
+  {
+   "key": "dodge2019showyourwork",
+   "title": "Show your work: Improved reporting of experimental results",
+   "authors": [
+    "Dodge, J.",
+    "Gururangan, S.",
+    "Card, D.",
+    "Schwartz, R.",
+    "Smith, N. A."
+   ],
+   "year": 2019,
+   "doi": "10.18653/v1/D19-1224",
+   "venue": "Proceedings of EMNLP-IJCNLP 2019",
+   "evidence_level": "Methodological, peer-reviewed (budget-conditional reporting)",
+   "contamination_signal": false
+  },
+  {
+   "key": "ouyang2023chocolates",
+   "title": "LLM is like a box of chocolates: The non-determinism of ChatGPT in code generation",
+   "authors": [
+    "Ouyang, S.",
+    "Zhang, J. M.",
+    "Harman, M.",
+    "Wang, M."
+   ],
+   "year": 2023,
+   "doi": "10.48550/arXiv.2308.02828",
+   "venue": "arXiv preprint (later journal version to be verified)",
+   "evidence_level": "Empirical evidence of API nondeterminism at temperature 0",
+   "contamination_signal": false
+  },
+  {
+   "key": "polo2024tinybenchmarks",
+   "title": "tinyBenchmarks: Evaluating LLMs with fewer examples",
+   "authors": [
+    "Polo, F. M.",
+    "Weber, L.",
+    "Choshen, L.",
+    "Sun, Y.",
+    "Xu, G.",
+    "Yurochkin, M."
+   ],
+   "year": 2024,
+   "doi": "10.48550/arXiv.2402.14992",
+   "venue": "Proceedings of the 41st International Conference on Machine Learning (ICML 2024)",
+   "evidence_level": "Methodological, peer-reviewed (IRT-based task-subset selection; supports the IRT alternative and SQ5)",
+   "contamination_signal": false
+  },
+  {
+   "key": "rodriguez2021informative",
+   "title": "Evaluation examples are not equally informative: How should that change NLP leaderboards?",
+   "authors": [
+    "Rodriguez, P.",
+    "Barrow, J.",
+    "Hoyle, A. M.",
+    "Lalor, J. P.",
+    "Jia, R.",
+    "Boyd-Graber, J."
+   ],
+   "year": 2021,
+   "doi": "10.18653/v1/2021.acl-long.346",
+   "venue": "Proceedings of ACL-IJCNLP 2021",
+   "evidence_level": "Methodological, peer-reviewed (IRT leaderboards, ranking reliability)",
+   "contamination_signal": false
+  },
+  {
+   "key": "brennan2001gtheory",
+   "title": "Generalizability theory",
+   "authors": [
+    "Brennan, R. L."
+   ],
+   "year": 2001,
+   "doi": "10.1007/978-1-4757-3456-0",
+   "venue": "Springer",
+   "evidence_level": "Foundational methodology (G-study/D-study framework for SQ2 and SQ4)",
+   "contamination_signal": false
+  },
+  {
+   "key": "bates2015lme4",
+   "title": "Fitting linear mixed-effects models using lme4",
+   "authors": [
+    "Bates, D.",
+    "Mächler, M.",
+    "Bolker, B.",
+    "Walker, S."
+   ],
+   "year": 2015,
+   "doi": "10.18637/jss.v067.i01",
+   "venue": "Journal of Statistical Software, 67(1)",
+   "evidence_level": "Software/methodology (crossed random-effects models)",
+   "contamination_signal": false
+  },
+  {
+   "key": "burkner2017brms",
+   "title": "brms: An R package for Bayesian multilevel models using Stan",
+   "authors": [
+    "Bürkner, P.-C."
+   ],
+   "year": 2017,
+   "doi": "10.18637/jss.v080.i01",
+   "venue": "Journal of Statistical Software, 80(1)",
+   "evidence_level": "Software/methodology (Bayesian variance components with few factor levels)",
+   "contamination_signal": false
+  },
+  {
+   "key": "nakagawa2013r2",
+   "title": "A general and simple method for obtaining R2 from generalized linear mixed-effects models",
+   "authors": [
+    "Nakagawa, S.",
+    "Schielzeth, H."
+   ],
+   "year": 2013,
+   "doi": "10.1111/j.2041-210x.2012.00261.x",
+   "venue": "Methods in Ecology and Evolution, 4(2), 133-142",
+   "evidence_level": "Methodology (latent-scale variance for binary GLMMs)",
+   "contamination_signal": false
+  },
+  {
+   "key": "kendall1938tau",
+   "title": "A new measure of rank correlation",
+   "authors": [
+    "Kendall, M. G."
+   ],
+   "year": 1938,
+   "doi": "10.1093/biomet/30.1-2.81",
+   "venue": "Biometrika, 30(1-2), 81-93",
+   "evidence_level": "Foundational statistic (SQ1)",
+   "contamination_signal": false
+  },
+  {
+   "key": "kendall1939mrankings",
+   "title": "The problem of m rankings",
+   "authors": [
+    "Kendall, M. G.",
+    "Babington Smith, B."
+   ],
+   "year": 1939,
+   "doi": "10.1214/aoms/1177732186",
+   "venue": "Annals of Mathematical Statistics, 10(3), 275-287",
+   "evidence_level": "Foundational statistic (Kendall's W, SQ1)",
+   "contamination_signal": false
+  },
+  {
+   "key": "bradley1952rank",
+   "title": "Rank analysis of incomplete block designs: I. The method of paired comparisons",
+   "authors": [
+    "Bradley, R. A.",
+    "Terry, M. E."
+   ],
+   "year": 1952,
+   "doi": "10.2307/2334029",
+   "venue": "Biometrika, 39(3/4), 324-345",
+   "evidence_level": "Foundational model (pairwise-order probabilities, SQ1)",
+   "contamination_signal": false
+  },
+  {
+   "key": "plackett1975permutations",
+   "title": "The analysis of permutations",
+   "authors": [
+    "Plackett, R. L."
+   ],
+   "year": 1975,
+   "doi": "10.2307/2346567",
+   "venue": "Journal of the Royal Statistical Society Series C (Applied Statistics), 24(2), 193-202",
+   "evidence_level": "Foundational model (Plackett-Luce ranking, SQ1)",
+   "contamination_signal": false
+  },
+  {
+   "key": "benjamini1995fdr",
+   "title": "Controlling the false discovery rate: A practical and powerful approach to multiple testing",
+   "authors": [
+    "Benjamini, Y.",
+    "Hochberg, Y."
+   ],
+   "year": 1995,
+   "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+   "venue": "Journal of the Royal Statistical Society Series B, 57(1), 289-300",
+   "evidence_level": "Foundational methodology (FDR correction for SQ5 moderators)",
+   "contamination_signal": false
+  }
+ ],
+ "annotation_notes": "PROCESS AND PROVENANCE: No retrieval corpus or live search tool (Semantic Scholar, arXiv, ACL Anthology) was available in this session. Step 1 of the corpus-first flow (corpus ingest) is therefore EMPTY, and every entry above was recalled from model memory, not retrieved. Treat all of it as a candidate list that must be verified before use. Specifically: bibliographic details (author lists, venues, DOIs) must be checked against S2 or Crossref. Entries with 'et al.' in the author list have truncated lists [MATERIAL GAP] that need completing for APA 7. Venue acceptances described as 'reported' (MLE-bench and OpenHands at ICLR 2025) are unverified. CONTAMINATION FLAGS: contamination_signal=true is set on every arXiv-only preprint from 2024 or later (jiang2025aide, kapoor2024agentsmatter, madaan2024variance, miller2024errorbars, biderman2024lessons). The reason is that no S2 match could be confirmed in this session; this is a conservative flag, not evidence of a problem. These entries are retained, not dropped, pending verification. ANNOTATIONS (APA 7 short form): (1) Chan et al. (2024): defines MLE-bench, its Kaggle-derived competitions, medal-based grading, and a low-complexity split. It compares several open scaffolds (AIDE, MLAB, OpenHands) on a limited set of backbones, which is the closest existing evidence for this study. However, its design is not a full factorial over backbones, and its exact split sizes, seed counts, and budgets must be re-read from the source [MATERIAL GAP]. (2) Huang et al. (2024): the MLAgentBench task suite and the MLAB ReAct-style scaffold. It has a small task count and success definitions that differ from MLE-bench, which supports using it for replication rather than pooling. (3) Jiang et al. (2025): the AIDE tree-search scaffold. Its home backbone and tuning history must be extracted for SQ3 [MATERIAL GAP]. (4) Wang et al. (2024): the OpenHands platform and CodeAct-style agent, i.e., the general coding-agent scaffold class. (5) Yao et al. (2023): ReAct, the conceptual basis for iterative tool-use scaffolds. (6) Guo et al. (2024): DS-Agent, an optional additional ML-engineering scaffold. It relies on a case bank, so its re-implementability and comparability under the shared adapter are uncertain. (7) Yang et al. (2024): SWE-agent, out of scope as a benchmark. It is cited only as evidence that agent-computer interface design changes performance, which supports the shared-adapter control. (8) Kapoor et al. (2024): critiques agent evaluation for ignoring cost, variance, and reproducibility; useful for SQ4 framing. (9) Madaan et al. (2024) and (10) Miller (2024): seed variance and statistical reporting for LLM evals, informing bootstrap/clustered-SE choices and the D-study. (11) Biderman et al. (2024): reproducibility practice in LLM evaluation, relevant to the provenance logging plan. (12) Bouthillier et al. (2021), (13) Agarwal et al. (2021), and (14) Dodge et al. (2019): peer-reviewed precedent that few-seed rankings are unreliable, for interval-based comparison and probability-of-improvement metrics, and for budget-conditional reporting. These are the strongest evidence base for SQ4 and validity criterion 4. (15) Ouyang et al. (2023): documents nondeterminism at temperature 0 and justifies logging API nondeterminism. (16) Polo et al. (2024) and (17) Rodriguez et al. (2021): IRT approaches to task informativeness and leaderboard reliability, supporting the IRT alternative and task-subset sensitivity (SQ5). (18) Brennan (2001): G-theory and D-study, the core framework for SQ2/SQ4. (19)-(21) Bates et al. (2015), Bürkner (2017), and Nakagawa & Schielzeth (2013): crossed mixed models, Bayesian variance components, and latent-scale variance for binary outcomes. (22)-(25) Kendall (1938), Kendall & Babington Smith (1939), Bradley & Terry (1952), and Plackett (1975): the ranking statistics and models for SQ1. (26) Benjamini & Hochberg (1995): FDR control for exploratory moderators. MATERIAL GAPS: (a) I could not identify from memory any published full-factorial scaffold x backbone study with variance decomposition on MLE-bench or MLAgentBench. This may be a genuine gap (supporting novelty) or a retrieval limitation, and it requires a systematic search before the novelty claim is asserted. (b) Per-paper seed counts and run-repetition practices for SQ4 are not catalogued here; the scoping review is still pending [MATERIAL GAP]. (c) Home backbones for each scaffold are unconfirmed [MATERIAL GAP]. (d) Backbone training cutoffs for the contamination proxy are not sourced [MATERIAL GAP]. (e) Literature on scaffold-model interaction outside ML engineering (e.g., agent harness comparisons on other benchmarks) was not searched and could inform priors. RECOMMENDED NEXT SEARCH STRINGS: 'MLE-bench' AND (scaffold OR harness) AND backbone; 'agent scaffold' AND 'rank correlation'; 'generalizability theory' AND 'LLM evaluation'; 'seed variance' AND 'agent benchmark'; plus forward citations of Chan et al. (2024) and Huang et al. (2024). SCOPE NOTE: the open clarification (scaffold vs. end-to-end system) does not change this bibliography's core. If the end-to-end framing is chosen, entries 3-7 lose priority and entries 8-17 gain priority."
+}

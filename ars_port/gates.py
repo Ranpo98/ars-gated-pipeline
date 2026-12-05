@@ -29,6 +29,14 @@ _CITATION_SEVERITY = {
     MatchStatus.DOI_MISMATCH: Severity.SERIOUS,
     MatchStatus.API_UNAVAILABLE: Severity.MEDIUM,
 }
+# Stop-message labels, so a lookup outage is not read as a fabricated source
+_CITATION_LABELS = (
+    (MatchStatus.API_UNAVAILABLE.value, "lookup unavailable"),
+    (MatchStatus.S2_NOT_FOUND.value, "not found"),
+    (MatchStatus.DOI_MISMATCH.value, "DOI mismatch"),
+    ("draft cites a key missing", "key missing from bibliography"),
+    ("bibliography is empty", "empty bibliography"),
+)
 _BLOCKING = (Severity.MEDIUM, Severity.SERIOUS, Severity.CRITICAL)
 _MODE_RANK = {ModeStatus.CLEAR: 0, ModeStatus.INSUFFICIENT_EVIDENCE: 1, ModeStatus.SUSPECTED: 2}
 _DECISION_RANK = {"Accept": 0, "Minor": 1, "Major": 2, "Reject": 3}
@@ -108,7 +116,13 @@ def stop_reason(
     reasons: list[str] = []
     if citation_findings:
         n = len(citation_findings)
-        reasons.append(f"{n} citation{'s' if n > 1 else ''} unverified")
+        kinds: dict[str, int] = {}
+        for f in citation_findings:
+            label = next((text for prefix, text in _CITATION_LABELS
+                          if f.detail.startswith(prefix)), "other")
+            kinds[label] = kinds.get(label, 0) + 1
+        detail = ", ".join(f"{k}: {v}" for k, v in kinds.items())
+        reasons.append(f"{n} citation{'s' if n > 1 else ''} unverified ({detail})")
     if report.verdict == "FAIL" or any(f.severity in _BLOCKING for f in report.findings):
         reasons.append("integrity report FAIL")
     reasons += [f"mode {m} {checklist.statuses[m].value}" for m in blockers]

@@ -1,0 +1,78 @@
+{
+ "verdict": "FAIL",
+ "findings": [
+  {
+   "category": "A: Citation existence",
+   "severity": "MEDIUM",
+   "detail": "None of the 26 bibliography entries can be marked VERIFIED in this session. The annotation notes state that corpus ingest was EMPTY and that every entry, including authors, venues and DOIs, was recalled from model memory without S2, Crossref or arXiv lookup. This check allows only VERIFIED, NOT_FOUND or MISMATCH, so an unchecked entry cannot pass. The DOIs and arXiv IDs are well-formed and none is internally inconsistent, but this verifier also has no retrieval access, and recall cannot stand in for checking. The draft discloses this well, but disclosure does not satisfy a 100% verification blocking gate. All 26 entries must be resolved against S2 or Crossref before this gate can be cleared.",
+   "locator": "Bibliography (all 26 entries); annotation_notes 'PROCESS AND PROVENANCE'"
+  },
+  {
+   "category": "A: Citation existence / metadata completeness",
+   "severity": "MINOR",
+   "detail": "Three entries have truncated author lists ('et al.'): wang2024openhands, biderman2024lessons and bouthillier2021variance. These are not APA 7 compliant and already carry a [MATERIAL GAP] marking. Several venue claims are also unverified: MLE-bench and OpenHands are 'reported as accepted at ICLR 2025', and the Ouyang et al. journal version is 'to be verified'.",
+   "locator": "Bibliography: wang2024openhands, biderman2024lessons, bouthillier2021variance, chan2024mlebench, ouyang2023chocolates"
+  },
+  {
+   "category": "E: Claim veracity",
+   "severity": "MINOR",
+   "detail": "The cited works are characterized throughout the draft, for example: Chan et al. compare AIDE, MLAB and OpenHands scaffolds over a limited backbone set; Polo et al. recover full-benchmark estimates from IRT-selected subsets; Ouyang et al. report nondeterminism at temperature 0; Bouthillier et al. show variance sources reversing few-seed conclusions. All of these are UNVERIFIABLE_ACCESS in this session because no source text was available. None shows internal signs of distortion. Each needs source-text confirmation before Stage 4.5.",
+   "locator": "Sections 1, 3.2-3.4, 6.5"
+  },
+  {
+   "category": "B: Citation context / internal consistency",
+   "severity": "MINOR",
+   "detail": "The provenance note states that 'No confirmatory design parameter in this protocol depends solely on a flagged source.' This is slightly overstated. The AIDE scaffold description, its re-implementation, and its home-backbone input to the confirmatory SQ3 contrast all rest only on jiang2025aide, which is flagged. The draft acknowledges this dependence in Section 4.2, but the provenance claim should be qualified to match.",
+   "locator": "Drafting Note on Provenance and Isolation; Section 4.2; Section 6.3"
+  },
+  {
+   "category": "E: Unsupported generalization",
+   "severity": "MINOR",
+   "detail": "The opening claims are empirical claims about practice but carry no citation. They state that leaderboards 'typically report scaffold comparisons obtained on one or a few language-model backbones' and that users 'implicitly assume' rankings transfer. The scoping review that would support them (Section 5.6) does not yet exist. These claims should be cited, hedged, or tied to the pending catalogue.",
+   "locator": "Abstract, sentences 1-2; Section 1 paragraph 2"
+  },
+  {
+   "category": "C: Data cross-check",
+   "severity": "NONE",
+   "detail": "Internal arithmetic is consistent: 5 x 6 x 20 x 3-5 = 1,800-3,000 runs. The 26 cited_keys map one-to-one onto the 26 bibliography entries. The five contamination-flagged keys match between the draft and the bibliography. No empirical results are asserted.",
+   "locator": "Section 4.7; cited_keys vs. Bibliography; Drafting Note"
+  },
+  {
+   "category": "D: Plagiarism",
+   "severity": "NONE",
+   "detail": "No source texts were available, so a VERBATIM comparison (a run of 20 or more identical words without quote marks) could not be run. No quotation-like passages were observed. This check must be rerun once sources are retrieved.",
+   "locator": "Whole draft"
+  }
+ ],
+ "failure_mode_log": [
+  {
+   "mode": "M1",
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "mode": "M2",
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "mode": "M3",
+   "status": "CLEAR"
+  },
+  {
+   "mode": "M4",
+   "status": "CLEAR"
+  },
+  {
+   "mode": "M5",
+   "status": "CLEAR"
+  },
+  {
+   "mode": "M6",
+   "status": "CLEAR"
+  },
+  {
+   "mode": "M7",
+   "status": "CLEAR"
+  }
+ ],
+ "stage": "pre-review"
+}

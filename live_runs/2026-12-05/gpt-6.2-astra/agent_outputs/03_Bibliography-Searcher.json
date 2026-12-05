@@ -1,0 +1,56 @@
+{
+ "citations": [
+  {
+   "key": "demsar2006",
+   "title": "Statistical comparisons of classifiers over multiple data sets",
+   "authors": [
+    "Demšar, J."
+   ],
+   "year": 2006,
+   "doi": null,
+   "venue": "Journal of Machine Learning Research, 7, 1–30",
+   "evidence_level": "Statistical methods; indirect evidence for the paired design. https://www.jmlr.org/papers/v7/demsar06a.html",
+   "contamination_signal": true
+  },
+  {
+   "key": "huang2023",
+   "title": "MLAgentBench: Evaluating language agents on machine learning experimentation",
+   "authors": [
+    "Huang, Q.",
+    "Vora, J.",
+    "Liang, P.",
+    "Leskovec, J."
+   ],
+   "year": 2023,
+   "doi": null,
+   "venue": "arXiv (arXiv:2310.03302)",
+   "evidence_level": "Primary benchmark paper; relevant to task selection and agent evaluation. https://arxiv.org/abs/2310.03302",
+   "contamination_signal": true
+  },
+  {
+   "key": "kendall1945",
+   "title": "The treatment of ties in ranking problems",
+   "authors": [
+    "Kendall, M. G."
+   ],
+   "year": 1945,
+   "doi": "10.1093/biomet/33.3.239",
+   "venue": "Biometrika, 33(3), 239–251",
+   "evidence_level": "Primary statistical methods paper; direct support for tie-adjusted rank agreement. https://doi.org/10.1093/biomet/33.3.239",
+   "contamination_signal": true
+  },
+  {
+   "key": "openai2024",
+   "title": "Introducing MLE-bench",
+   "authors": [
+    "OpenAI"
+   ],
+   "year": 2024,
+   "doi": null,
+   "venue": "OpenAI",
+   "evidence_level": "First-party benchmark overview; a discovery source for the technical report and evaluation artifacts, not a substitute for their methods and results. https://openai.com/index/mle-bench/",
+   "contamination_signal": true
+  }
+ ],
+ "annotation_notes": "Scope and status. This is a provisional seed bibliography, not a completed systematic search. None of these entries has been verified here to report the requested scaffold-ranking comparison. That is not evidence that the comparison is novel.\n\nFive-step corpus-first flow:\n1. Define eligibility. Count a study as direct evidence when at least two scaffolds are each evaluated with at least two backbones on the same ML engineering tasks, with common scoring and resource limits and no backbone-specific retuning. Distinguish studies that report rank agreement from those whose score tables merely permit its calculation. Record repeats separately: a single-run table may permit a descriptive ranking but cannot establish that a reversal exceeds run noise.\n2. Assemble the corpus. The four linked records are seeds. [MATERIAL GAP] No live database search, citation chaining, or result export was available. To extend the corpus, search Semantic Scholar, arXiv, and OpenReview for (\"MLE-bench\" OR \"MLAgentBench\" OR \"machine learning engineering\") AND (agent OR scaffold OR scaffolding); then follow benchmark citations to papers, appendices, and result repositories. Do not require “Kendall” or “rank reversal” in the query: an eligible score matrix may appear only in a supplement.\n3. Reconcile records. Link preprints, proceedings versions, project pages, and artifacts by title, authors, and persistent identifiers rather than treating them as independent experiments. [MATERIAL GAP] No Semantic Scholar (S2) matches or suspicious-venue closed list were supplied or checked. All four records are conservatively flagged because no S2 match is documented. The flags denote pending verification, not confirmed database absence, suspect venues, or benchmark training-data contamination.\n4. Screen and annotate. Demšar (2006) treats data sets as paired blocks for algorithm comparison. The transferable lesson is to retain task pairing; its comparison of within-data-set ranks is not the same estimand as ranking scaffolds *after* aggregating task scores. Huang et al. (2023) is a primary source for an ML experimentation benchmark. Inspect its configurations and task-level results for a fully crossed subset; a table varying only the language model within one agent would not suffice. Kendall (1945) supplies the rationale for retaining ties when measuring ordinal agreement. It does not supply the experiment's score-tolerance rule or quantify repeat-run uncertainty. OpenAI (2024) identifies a candidate engineering benchmark and points toward its technical materials. Use those materials, rather than the overview, to verify the task manifest, score normalization, budgets, and available scaffold–backbone cells.\n5. Extract before drawing a conclusion. For each candidate experiment, tabulate scaffold version × backbone version, common task IDs, prompt/tool changes, scoring and aggregation rules, resource caps, failures, and replicate counts. A matched aggregate table can support a descriptive tau-b and top-set comparison; task-level scores are needed to locate reversal contributions, and replicate-level scores are needed to compare reversals with run noise. [MATERIAL GAP] No verified extraction currently supports a numerical agreement estimate, a claim of top-scaffold stability, or a novelty judgment."
+}

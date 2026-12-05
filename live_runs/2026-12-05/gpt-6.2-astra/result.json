@@ -1,0 +1,23 @@
+{
+ "completed": [
+  "1-RESEARCH",
+  "2-WRITE",
+  "6-SUMMARY"
+ ],
+ "stopped_at": "Stage 2.5 INTEGRITY",
+ "stop_reason": "4 citations unverified (lookup unavailable: 4); integrity report FAIL; mode M1 INSUFFICIENT_EVIDENCE",
+ "decision": "",
+ "integrity_pre": "FAIL (Blocked: SERIOUS=0 MEDIUM=7 (both must be 0)) | failure mode blocked: ['M1']",
+ "integrity_final": "",
+ "logs": [
+  [
+   "2.5",
+   "Run integrity verification + citation check + 7-mode failure checklist"
+  ],
+  [
+   "Stage 2.5 INTEGRITY",
+   "FAIL: FAIL (Blocked: SERIOUS=0 MEDIUM=7 (both must be 0)) | failure mode blocked: ['M1']"
+  ]
+ ],
+ "summary": "- ARS-Port pipeline result · cli-paper -\nTopic: How stable are leaderboard rankings of LLM agents on machine learning engineering tasks when the backbone model is swapped?\nOutcome: STOPPED at Stage 2.5 INTEGRITY: 4 citations unverified (lookup unavailable: 4); integrity report FAIL; mode M1 INSUFFICIENT_EVIDENCE\nCompleted stages: 1-RESEARCH → 2-WRITE → 6-SUMMARY\nStage 2.5 integrity gate: FAIL (Blocked: SERIOUS=0 MEDIUM=7 (both must be 0)) | failure mode blocked: ['M1']\nStage 4.5 final integrity: \nEditorial decision: \nSycophancy risk rating: NOT_EVALUATED\nrepro_lock lint: repro_lock compliant (note: this is a configuration record, not a replay guarantee)\nState: paper_id=cli-paper stage=WRITE v5 integrity=✗ revisions=0 materials=['rq_brief', 'methodology_plan', 'bibliography', 'synthesis', 'draft']\n\n# Failure Mode Audit Log\n- M1 Implementation bug passes AI self-review: final state=INSUFFICIENT_EVIDENCE | history=['pre-review:INSUFFICIENT_EVIDENCE']\n- M2 Hallucinated citations: final state=INSUFFICIENT_EVIDENCE | history=['pre-review:INSUFFICIENT_EVIDENCE']\n- M3 Hallucinated experimental results: CLEAR (no flags)\n- M4 Shortcut-taking: final state=INSUFFICIENT_EVIDENCE | history=['pre-review:INSUFFICIENT_EVIDENCE']\n- M5 Bug presented as a new finding: CLEAR (no flags)\n- M6 Methodological fabrication: CLEAR (no flags)\n- M7 Framing lock-in: CLEAR (no flags)"
+}

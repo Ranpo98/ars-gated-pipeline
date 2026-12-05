@@ -1,0 +1,35 @@
+{
+ "research_question": "On machine learning engineering benchmarks (candidate testbeds: MLE-bench, MLAgentBench), how consistent are the relative rankings of agent scaffolds when each is run on a common set of backbone LLMs? Specifically, (a) what is the rank agreement across backbones, e.g., Kendall's tau or Spearman's rho, and (b) what share of score variance comes from the scaffold, the backbone, the scaffold-by-backbone interaction, and run-to-run noise? [Clarification needed: the question assumes 'agent' means the scaffold (prompting, tool use, search or iteration strategy) separate from the model. If you mean end-to-end systems as submitted to public leaderboards, the design changes substantially.]",
+ "finer": {
+  "feasible": 5,
+  "interesting": 8,
+  "novel": 6,
+  "ethical": 9,
+  "relevant": 8
+ },
+ "in_scope": [
+  "Open or re-implementable agent scaffolds for ML engineering tasks (e.g., AIDE-, MLAB-, or OpenHands-style scaffolds), run under a fixed full-factorial scaffold x backbone design",
+  "A predefined panel of backbone LLMs covering both proprietary API models and open-weight models of different sizes",
+  "Task suites where scores can be reproduced: Kaggle-style competition tasks with standardized grading, or a stratified subset of them",
+  "Ranking-stability metrics: Kendall's tau or Spearman's rho, top-k overlap, and the frequency of rank reversals across backbone pairs",
+  "Variance decomposition with mixed-effects models or ANOVA, using repeated seeds to separate the scaffold, backbone, and interaction effects from run-to-run noise",
+  "Controlled compute and time budgets per run (wall-clock limit, token budget, GPU type) held constant across conditions",
+  "Sensitivity of the conclusions to task subset choice and to the scoring rule (medal rate, normalized score, valid-submission rate)"
+ ],
+ "out_of_scope": [
+  "Designing new agent scaffolds or optimizing scaffolds for performance",
+  "Benchmarks outside ML engineering (general software engineering such as SWE-bench, web navigation, math reasoning), except as an optional comparison",
+  "Fine-tuning or training backbone models",
+  "Judging whether public leaderboard submissions are honest, or re-auditing specific vendors' claims",
+  "Explaining in mechanistic or interpretability terms why particular model-scaffold pairs interact",
+  "Cost-efficiency rankings as a primary outcome; these could be a secondary analysis only if you choose",
+  "Human-in-the-loop or human-assisted agent configurations"
+ ],
+ "sub_questions": [
+  "Across all pairs of backbones, how strongly do scaffold rankings agree (rank correlation, top-1 and top-k agreement), and do rankings stay more stable among frontier backbones than between frontier and smaller open-weight backbones?",
+  "What share of the variance in task scores is explained by the scaffold, by the backbone, and by their interaction, and how large is the interaction compared with seed-to-seed noise under a fixed compute budget?",
+  "Do scaffolds that were designed or tuned with one particular backbone show disproportionate drops when moved to other backbones, i.e., backbone-specific overfitting?",
+  "How many seeds and tasks are needed before a rank difference between two scaffolds is statistically distinguishable? Do current leaderboard reporting practices, such as single runs or few seeds, meet that threshold?",
+  "Does ranking stability depend on task characteristics (data modality, dataset size, task difficulty, compute intensity) or on the chosen performance metric?"
+ ]
+}

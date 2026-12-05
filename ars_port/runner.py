@@ -47,7 +47,7 @@ class AgentRunner:
         context: PipelineContext,
         is_writer: bool = False,
     ) -> StepResult:
-        # Check writer input for known Layer3 markers before the agent call.
+        # Check writer input for known pipeline Layer3 fingerprints before the agent call.
         if is_writer:
             assert_no_ground_truth(input_text, where=f"{agent_key} input")
             context.writer_calls += 1

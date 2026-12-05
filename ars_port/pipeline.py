@@ -19,7 +19,7 @@ from typing import Any, Callable
 
 from .agents import prompt_bundle
 from .agents._base import PHILOSOPHY
-from .context import PipelineContext
+from .context import IsolationBreach, PipelineContext
 from .gates import (
     REVIEWERS,
     apply_failure_modes,
@@ -43,9 +43,11 @@ from .config import get_settings
 from .runner import AgentRunner
 from .state import StateError, StateTracker
 
+STAGE_WRITE = "Stage 2 WRITE"
 STAGE_INTEGRITY = "Stage 2.5 INTEGRITY"
 STAGE_REVIEW = "Stage 3 REVIEW"
 STAGE_RE_REVIEW = "Stage 3' RE-REVIEW"
+STAGE_REVISE = "Stage 4 REVISE"
 STAGE_FINAL = "Stage 4.5 FINAL"
 STAGE_FINALIZE = "Stage 5 FINALIZE"
 
@@ -63,7 +65,7 @@ class PipelineResult:
     completed_stages: list[str] = field(default_factory=list)
     logs: list[StageLog] = field(default_factory=list)
     final_decision: str = ""
-    stopped_at: str = ""   # empty unless a gate stopped the run
+    stopped_at: str = ""   # empty unless a gate or isolation check stopped the run
     stop_reason: str = ""
     integrity_pre: str = ""
     integrity_final: str = ""
@@ -157,10 +159,15 @@ class ResearchPipeline:
         self.tracker.transition("WRITE")
         syn = self.tracker.get_material("synthesis")
         bib = self.tracker.get_material("bibliography")
-        # The input contains only Layer1/2 material, never the rubric (runner calls assert_no_ground_truth internally)
+        # Research prose may discuss evaluation; the runner checks for pipeline Layer3 fingerprints.
         plan = self.tracker.get_material("methodology_plan")
         write_input = f"Topic material:\nMethodology plan: {plan}\nSynthesis: {syn}\nBibliography: {bib}"
-        draft = (await self._step("draft_writer", write_input, is_writer=True)).final_output
+        try:
+            draft = (await self._step("draft_writer", write_input, is_writer=True)).final_output
+        except IsolationBreach as exc:
+            self._log(STAGE_WRITE, f"FAIL: {exc}")
+            self._stop(STAGE_WRITE, str(exc))
+            return
         self.tracker.set_material("draft", draft)
         self.result.artifacts["draft"] = draft
         self.result.completed_stages.append("2-WRITE")
@@ -241,12 +248,17 @@ class ResearchPipeline:
         self.tracker.transition("REVISE")
         roadmap = self.tracker.get_material("roadmap")
         draft = self.tracker.get_material("draft")
-        # Revision is also a writing action → still goes through the isolation line; reads only the natural-language Roadmap, not the rubric
-        revised = (await self._step(
-            "draft_writer",
-            f"Revise according to the Revision Roadmap:\n{roadmap}\n\nCurrent draft:\n{draft}",
-            is_writer=True,
-        )).final_output
+        # Revision is a writing action, so its input has the same Layer3 check.
+        try:
+            revised = (await self._step(
+                "draft_writer",
+                f"Revise according to the Revision Roadmap:\n{roadmap}\n\nCurrent draft:\n{draft}",
+                is_writer=True,
+            )).final_output
+        except IsolationBreach as exc:
+            self._log(STAGE_REVISE, f"FAIL: {exc}")
+            self._stop(STAGE_REVISE, str(exc))
+            return
         response = (await self._step(
             "revision_coach", f"Revision Roadmap:\n{roadmap}\n\nRevised draft:\n{revised}"
         )).final_output
@@ -262,6 +274,8 @@ class ResearchPipeline:
         while decision in ("Minor", "Major"):
             before = self.tracker.get_material("review_scores", {}).get("overall", 0)
             await self.stage4_revise()
+            if self.result.stopped_at:
+                return
             decision = await self.stage3_review(re_review=True)
             if self.result.stopped_at or decision == "Accept":
                 return
@@ -337,7 +351,7 @@ class ResearchPipeline:
         self.result.topic = topic
         await self.stage1_research(topic)
         await self.stage2_write()
-        if await self._run_gated_stages(pre_integrity, final_integrity):
+        if not self.result.stopped_at and await self._run_gated_stages(pre_integrity, final_integrity):
             await self.stage5_finalize()
         self.stage6_summary()
         return self.result

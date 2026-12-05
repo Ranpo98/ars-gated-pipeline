@@ -30,7 +30,7 @@ The five reviewers are the editor in chief, methodology reviewer, domain reviewe
 | Anti-sycophancy rules | Scores rebuttals and compares review scores. The full pipeline records score changes and uses an early stop rule. | `ars_port/mechanisms/anti_sycophancy.py`, `DevilsAdvocateLedger.receive_rebuttal`, `score_regression`, `early_stop_ok` | `tests/test_anti_sycophancy.py` |
 | Reproducibility record | Hashes prompts and a material list, then checks the record and its required uncertainty statement. | `ars_port/mechanisms/repro_lock.py`, `ReproLock.build` and `lint_repro_lock` | `tests/test_repro_lock.py` |
 
-These are five mechanism groups, not every check in the repository. Writer input markers, state transitions, the editorial decision, and the formatter text comparison have separate Python checks. The first three groups can block a full run. The rebuttal scoring method is tested but is not called by the full pipeline. Score regression is logged, not blocked. The reproducibility check runs at Stage 6 and cannot stop a run.
+These are five mechanism groups, not every check in the repository. Pipeline rubric fingerprints in writer input, state transitions, the editorial decision, and the formatter text comparison have separate Python checks. The first three groups can block a full run. The rebuttal scoring method is tested but is not called by the full pipeline. Score regression is logged, not blocked. The reproducibility check runs at Stage 6 and cannot stop a run.
 
 ## Quick start
 
@@ -66,20 +66,43 @@ Linux
 ./.venv/bin/python -m ars_port.cli plan "Your research topic"
 ```
 
-Without `OPENAI_API_KEY`, `plan` uses stub artifacts. A live run calls the model and queries Semantic Scholar for each bibliography entry at both integrity stages. No live result is included here.
+Without `OPENAI_API_KEY`, `plan` uses stub artifacts. A live run calls the model and queries Semantic Scholar for each bibliography entry at both integrity stages.
 
 ## Results of one live run
 
-To be added
+On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, on the same topic and the same code. The topic was "How stable are leaderboard rankings of LLM agents on machine learning engineering tasks when the backbone model is swapped?" No `S2_API_KEY` was set. The agent outputs, the stage summary and per-call token counts are in `live_runs/2026-12-05/`.
+
+| | GPT | Claude |
+|---|---|---|
+| Model | `gpt-6.2-astra`, reasoning effort medium | `claude-opus-5-5` through LiteLLM, reasoning effort medium |
+| Stages completed | 1 RESEARCH, 2 WRITE, 6 SUMMARY | 1 RESEARCH, 2 WRITE, 6 SUMMARY |
+| Stopped at | Stage 2.5 integrity gate | Stage 2.5 integrity gate |
+| Draft | Evaluation protocol, about 1,300 words, 4 references | Evaluation protocol, about 4,950 words, 26 references |
+| Citations checked by Semantic Scholar | 0 of 4 verified, 4 lookups unavailable | 8 of 26 verified, 18 lookups unavailable |
+| Integrity report | FAIL. Citation existence, citation context and verbatim overlap could not be confirmed without source records. One minor note on protocol details. | FAIL. Citation existence could not be confirmed without source records. Minor notes on truncated author lists, an uncited opening claim and an overstated provenance note. |
+| Failure modes | M1 blocks with insufficient evidence. M2 and M4 insufficient evidence, non-blocking. Others clear. | M1 blocks with insufficient evidence. M2 insufficient evidence, non-blocking. Others clear. |
+| Editorial decision | None, because review was not reached | None, because review was not reached |
+| Model calls and tokens | 6 calls, 11,130 input and 6,452 output | 6 calls, 60,117 input and 40,980 output |
+| Cost | US$0.36, from the OpenAI usage page | About US$1.06, computed from the logged tokens at list price (US$4 and US$20 per million input and output tokens). The API key is shared with other work, so the console cannot separate this run. |
+| Wall time | 5 minutes | 18 minutes, mostly citation lookups with retries |
+
+Both runs stopped where the gates are meant to stop a draft. Neither draft reports results, since there is no experiment behind them, so the integrity agent could not clear M1 (a bug that passes AI self-review), and most citation lookups were rate limited. Neither run reached review, revision or formatting. Those stages are covered by the tests and the offline stress cases.
+
+Earlier live attempts on the same day found four problems, which are fixed in this version.
+
+- The writer input check used plain words such as "rubric" as leak markers. A methodology plan that said "use a prespecified rubric" stopped the first GPT run at Stage 2 with an exception. The check now matches fingerprints of the pipeline's own rubric, and a breach stops the run through the normal gate path.
+- The integrity agent received only the codes M1 to M7, not their meanings. The GPT verifier marked all seven as insufficient evidence for that reason. The definitions are now in its instructions.
+- Semantic Scholar returned HTTP 429 for most lookups without an API key. Retries now follow `Retry-After`, and the stop message separates unavailable lookups from sources that were not found.
+- Installing the LiteLLM extension upgraded `openai` to 2.54, which broke usage parsing in `openai-agents` 0.17.2. `requirements.txt` now pins the tested versions.
 
 ## Limits
 
 - The bibliography agent has no search tool. Its literature output alone does not establish that a source exists.
 - Citation checking reads bibliography entries and `cited_keys`. It does not extract citations from draft prose or compare a body claim with its source.
 - Title similarity uses a 0.70 threshold. A changed claim can retain a similar title and pass. Year breaks ties but is not validated. Authors and DOI are not checked in the full pipeline. The DOI mismatch branch is only in the standalone matcher.
-- An unavailable Semantic Scholar lookup counts as unverified and blocks. There is no web search fallback.
+- An unavailable Semantic Scholar lookup counts as unverified and blocks. A 429 response is retried up to five times. There is no web search fallback, so without an `S2_API_KEY` most lookups in a live run can be unavailable.
 - The integrity and failure mode rules evaluate agent reports. A false clean report can pass. The word overlap helper is tested but not wired into the pipeline.
-- Writer and reviewer calls are separate. A marker check blocks known rubric phrases in writer input, but it cannot prove that every possible leak is absent.
+- Writer and reviewer calls are separate. The writer check matches known fingerprints of this pipeline's own scoring rubric and registered exact Layer3 text. It does not detect paraphrased leaks.
 - Live LLM output is not byte reproducible. The Stage 6 record stores configuration hashes, not a replay guarantee. Model or schema exceptions can end a run before that summary.
 
 ## Provenance

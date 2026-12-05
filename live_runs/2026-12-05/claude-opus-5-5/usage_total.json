@@ -1,0 +1,12 @@
+{
+ "requests": 6,
+ "input_tokens": 60117,
+ "output_tokens": 40980,
+ "cached": 0,
+ "reasoning": 10096,
+ "total_tokens": 101097,
+ "model": "litellm/anthropic/claude-opus-5-5",
+ "wall_seconds": 1060,
+ "calls": 6,
+ "errors": 0
+}

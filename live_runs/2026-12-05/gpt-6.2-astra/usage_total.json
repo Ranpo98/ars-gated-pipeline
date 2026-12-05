@@ -1,0 +1,12 @@
+{
+ "requests": 6,
+ "input_tokens": 11130,
+ "output_tokens": 6452,
+ "cached": 0,
+ "reasoning": 523,
+ "total_tokens": 17582,
+ "model": "gpt-6.2-astra",
+ "wall_seconds": 307,
+ "calls": 6,
+ "errors": 0
+}

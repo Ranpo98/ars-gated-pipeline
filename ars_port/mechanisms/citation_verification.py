@@ -136,7 +136,8 @@ def decide_match(
 class CitationVerifier:
     """Citation verifier for the Semantic Scholar Graph API.
 
-    A 429 response triggers up to 3 attempts with backoff.
+    A 429 response is retried up to `max_attempts` times in total. The wait follows
+    Retry-After when the server sends it, otherwise 2, 4, 8, 16 s, capped at 30 s.
     A 5xx or network error returns API_UNAVAILABLE, which the pipeline gate blocks.
     An injected `lookup(title)` replaces the network call (offline runs and tests).
     """
@@ -146,10 +147,19 @@ class CitationVerifier:
         api_key: str | None = None,
         base_url: str | None = None,
         lookup: Callable[[str], list[dict] | None] | None = None,
+        max_attempts: int = 5,
     ):
         self.api_key = api_key
         self.base_url = base_url or "https://api.semanticscholar.org/graph/v1"
         self.lookup = lookup
+        self.max_attempts = max_attempts
+
+    @staticmethod
+    def _retry_delay(retry_after: str | None, attempt: int) -> float:
+        try:
+            return min(max(float(retry_after), 0.0), 30.0)
+        except (TypeError, ValueError):
+            return min(2.0 * 2 ** attempt, 30.0)
 
     def _headers(self) -> dict[str, str]:
         return {"x-api-key": self.api_key} if self.api_key else {}
@@ -164,14 +174,15 @@ class CitationVerifier:
         url = f"{self.base_url}/paper/search"
         params = {"query": title, "limit": 5,
                   "fields": "title,authors,year,externalIds,venue,publicationDate"}
-        for attempt in range(3):
+        for attempt in range(self.max_attempts):
             try:
                 async with httpx.AsyncClient(timeout=15) as client:
                     r = await client.get(url, params=params, headers=self._headers())
                 if r.status_code == 429:
                     import asyncio
 
-                    await asyncio.sleep(2 * (attempt + 1))
+                    if attempt + 1 < self.max_attempts:
+                        await asyncio.sleep(self._retry_delay(r.headers.get("Retry-After"), attempt))
                     continue
                 if r.status_code >= 500:
                     return None

@@ -1,0 +1,62 @@
+[
+ {
+  "agent": "RQ-Designer",
+  "requests": 1,
+  "input_tokens": 1100,
+  "output_tokens": 1654,
+  "total_tokens": 2754,
+  "cached": 0,
+  "reasoning": 464,
+  "seconds": 20.6
+ },
+ {
+  "agent": "Methodology-Architect",
+  "requests": 1,
+  "input_tokens": 1907,
+  "output_tokens": 6156,
+  "total_tokens": 8063,
+  "cached": 0,
+  "reasoning": 1051,
+  "seconds": 68.4
+ },
+ {
+  "agent": "Bibliography-Searcher",
+  "requests": 1,
+  "input_tokens": 7322,
+  "output_tokens": 10239,
+  "total_tokens": 17561,
+  "cached": 0,
+  "reasoning": 3564,
+  "seconds": 83.2
+ },
+ {
+  "agent": "Synthesizer",
+  "requests": 1,
+  "input_tokens": 12460,
+  "output_tokens": 5512,
+  "total_tokens": 17972,
+  "cached": 0,
+  "reasoning": 1333,
+  "seconds": 51.2
+ },
+ {
+  "agent": "Draft-Writer",
+  "requests": 1,
+  "input_tokens": 16883,
+  "output_tokens": 13253,
+  "total_tokens": 30136,
+  "cached": 0,
+  "reasoning": 1176,
+  "seconds": 105.1
+ },
+ {
+  "agent": "Integrity-Verifier",
+  "requests": 1,
+  "input_tokens": 20445,
+  "output_tokens": 4166,
+  "total_tokens": 24611,
+  "cached": 0,
+  "reasoning": 2508,
+  "seconds": 38.9
+ }
+]

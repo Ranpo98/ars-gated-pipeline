@@ -1,0 +1,26 @@
+{
+ "research_question": "On a prespecified set of machine learning engineering tasks, how closely does the ranking of agent scaffolds under one backbone model agree with their ranking under another, when each scaffold is evaluated on the same tasks with the same scoring rule and resource limits?",
+ "finer": {
+  "feasible": 7,
+  "interesting": 8,
+  "novel": 5,
+  "ethical": 9,
+  "relevant": 9
+ },
+ "in_scope": [
+  "A paired comparison: evaluate every scaffold with every selected backbone. Hold each scaffold’s prompts and tools fixed across backbones, apart from documented changes required for interface compatibility.",
+  "Rank scaffolds within each backbone using a prespecified rule for aggregating task scores, including ties and failed runs. Measure agreement between rankings with Kendall’s tau-b and report whether the top-ranked scaffold changes.",
+  "Use repeated runs to distinguish rank changes after a backbone swap from variation observed with the same backbone.",
+  "[MATERIAL GAP] The benchmark, compatible scaffold–backbone combinations, resource limits, and repeat-run budget are unspecified. Feasibility is provisional; the novelty score also requires a prior-work review."
+ ],
+ "out_of_scope": [
+  "Ranking backbone models rather than agent scaffolds.",
+  "Retuning prompts, tools, or scaffold logic for each backbone; this would test optimized combinations rather than a backbone swap alone.",
+  "Generalizing beyond the selected tasks, model versions, scoring rule, and resource limits."
+ ],
+ "sub_questions": [
+  "For each backbone pair, what is Kendall’s tau-b between the two scaffold rankings, and how uncertain is that estimate across tasks and repeated runs?",
+  "Does the same scaffold rank first under both backbones, and which scaffold pairs reverse order by more than would be expected from run-to-run variation?",
+  "Which tasks contribute most to the score differences behind those rank reversals?"
+ ]
+}

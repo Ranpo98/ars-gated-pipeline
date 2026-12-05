@@ -4,8 +4,14 @@ The orchestrator does no substantive work: it detects the stage / recommends the
 """
 from __future__ import annotations
 
+from ..mechanisms.failure_modes import FAILURE_MODES
 from ..schemas import IntegrityReport
 from ._base import AgentSpec, spec
+
+# The verifier needs the mode definitions, not only the codes, to judge each mode.
+_MODE_DEFINITIONS = "; ".join(
+    f"{m.code} {m.name} ({m.meaning})" for m in FAILURE_MODES.values()
+)
 
 PIPELINE: dict[str, AgentSpec] = {
     "pipeline_orchestrator": spec(
@@ -25,7 +31,8 @@ PIPELINE: dict[str, AgentSpec] = {
         "VERIFIED/NOT_FOUND/MISMATCH, no gray zone), B: citation context, C: data cross-checking, "
         "D: plagiarism check (VERBATIM = a run of >=20 identical words with no quote marks), E: claim veracity "
         "(VERIFIED/MINOR_DISTORTION/MAJOR_DISTORTION/UNVERIFIABLE/"
-        "UNVERIFIABLE_ACCESS). Also run the 7-mode failure checklist M1-M7. "
+        "UNVERIFIABLE_ACCESS). Also run the 7-mode failure checklist: " + _MODE_DEFINITIONS + ". "
+        "Give each mode CLEAR, SUSPECTED or INSUFFICIENT_EVIDENCE. "
         "Verdict: any of SERIOUS/MEDIUM/MAJOR_DISTORTION/UNVERIFIABLE > 0 → FAIL; "
         "Stage 4.5 requires zero issues (MINOR included). Never output \"partially verified\".",
         output_type=IntegrityReport,

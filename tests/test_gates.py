@@ -108,7 +108,7 @@ def test_clean_run_reaches_finalize_through_sdk_runner():
 def test_fake_citation_stops_at_integrity():
     result, models = run(case("fake citation").overrides)
     assert_stopped(result, STAGE_INTEGRITY)
-    assert result.stop_reason == "1 citation unverified"
+    assert result.stop_reason.startswith("1 citation unverified (")
     assert "3-REVIEW" not in result.completed_stages
     assert models.calls["eic"] == 0
 
@@ -145,7 +145,7 @@ def test_revised_draft_with_unknown_citation_stops_at_final_gate():
     result, _ = run({"draft_writer#2": revised})
     assert_stopped(result, STAGE_FINAL)
     assert "2.5-INTEGRITY✓" in result.completed_stages
-    assert result.stop_reason == "1 citation unverified"
+    assert result.stop_reason == "1 citation unverified (key missing from bibliography: 1)"
 
 
 @pytest.mark.parametrize("final_report, reason", [
@@ -185,7 +185,7 @@ def test_integrity_gate_fails_closed(bad_report):
 def test_unavailable_citation_lookup_blocks():
     result, _ = run(citation_lookup=lambda title: None)
     assert_stopped(result, STAGE_INTEGRITY)
-    assert result.stop_reason == "1 citation unverified"
+    assert result.stop_reason == "1 citation unverified (lookup unavailable: 1)"
 
 
 def test_one_reject_recommendation_cannot_pass_as_minor():
@@ -231,3 +231,10 @@ def test_stress_command_output(capsys):
     assert lines[-1].strip() == KNOWN_LIMIT
     assert "no live model" in lines[0]
     assert ":\\" not in out and "/Users/" not in out
+
+
+def test_retry_delay_follows_retry_after_then_backs_off():
+    from ars_port.mechanisms.citation_verification import CitationVerifier
+    assert CitationVerifier._retry_delay("7", 0) == 7.0
+    assert CitationVerifier._retry_delay("999", 0) == 30.0
+    assert [CitationVerifier._retry_delay(None, a) for a in range(5)] == [2.0, 4.0, 8.0, 16.0, 30.0]
