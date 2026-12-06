@@ -83,7 +83,7 @@ On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, o
 | Failure modes | M1 blocks with insufficient evidence. M2 and M4 insufficient evidence, non-blocking. Others clear. | M1 blocks with insufficient evidence. M2 insufficient evidence, non-blocking. Others clear. |
 | Editorial decision | None, because review was not reached | None, because review was not reached |
 | Model calls and tokens | 6 calls, 11,130 input and 6,452 output | 6 calls, 60,117 input and 40,980 output |
-| Cost | US$0.36, from the OpenAI usage page | About US$1.06, computed from the logged tokens at list price (US$4 and US$20 per million input and output tokens). The API key is shared with other work, so the console cannot separate this run. |
+| Cost | US$0.36, from the OpenAI usage page | About US$1.06, computed from the logged tokens at list price (US$4 and US$20 per million input and output tokens). The console bill does not separate this run. |
 | Wall time | 5 minutes | 18 minutes, mostly citation lookups with retries |
 
 Both runs stopped where the gates are meant to stop a draft. Neither draft reports results, since there is no experiment behind them, so the integrity agent could not clear M1 (a bug that passes AI self-review), and most citation lookups were rate limited. Neither run reached review, revision or formatting. Those stages are covered by the tests and the offline stress cases.
@@ -100,7 +100,7 @@ Earlier live attempts on the same day found four problems, which are fixed in th
 - The bibliography agent has no search tool. Its literature output alone does not establish that a source exists.
 - Citation checking reads bibliography entries and `cited_keys`. It does not extract citations from draft prose or compare a body claim with its source.
 - Title similarity uses a 0.70 threshold. A changed claim can retain a similar title and pass. Year breaks ties but is not validated. Authors and DOI are not checked in the full pipeline. The DOI mismatch branch is only in the standalone matcher.
-- An unavailable Semantic Scholar lookup counts as unverified and blocks. A 429 response is retried up to five times. There is no web search fallback, so without an `S2_API_KEY` most lookups in a live run can be unavailable.
+- An unavailable Semantic Scholar lookup counts as unverified and blocks. A 429 response gets up to five attempts. There is no web search fallback, so without an `S2_API_KEY` most lookups in a live run can be unavailable.
 - The integrity and failure mode rules evaluate agent reports. A false clean report can pass. The word overlap helper is tested but not wired into the pipeline.
 - Writer and reviewer calls are separate. The writer check matches known fingerprints of this pipeline's own scoring rubric and registered exact Layer3 text. It does not detect paraphrased leaks.
 - Live LLM output is not byte reproducible. The Stage 6 record stores configuration hashes, not a replay guarantee. Model or schema exceptions can end a run before that summary.

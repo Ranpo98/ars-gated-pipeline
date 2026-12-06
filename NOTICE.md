@@ -18,4 +18,4 @@ This adaptation is shared for noncommercial use under the same license. It is no
 - Added typed output schemas, staged gates, revision and review loops, and a formatter text check.
 - Added a local fake model, offline citation data, stress cases, and unit tests.
 
-No live model result is included in this sample.
+Live run outputs from 2026-12-05 are in `live_runs/`.

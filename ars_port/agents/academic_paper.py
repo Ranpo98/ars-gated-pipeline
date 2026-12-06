@@ -82,7 +82,7 @@ ACADEMIC_PAPER: dict[str, AgentSpec] = {
     "style_calibration": spec(
         "style_calibration", "Style-Calibrator", "style calibration",
         "Analyze the sentence length, hedging density, and active/passive voice of the user's past writing and produce a Style "
-        "Profile, so later drafts sound like the user rather than a generic AI voice.",
+        "Profile, so later drafts keep the user's own writing style.",
         output_type=StyleProfile,
     ),
 }
