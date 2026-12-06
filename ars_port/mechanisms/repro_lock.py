@@ -85,7 +85,7 @@ class ReproLock:
         )
         return cls(
             ars_version=ars_version,
-            model=ModelInfo(id=model_id),
+            model=ModelInfo(id=model_id, family="anthropic" if "claude" in model_id.lower() else "openai"),
             prompts=PromptInfo(
                 skill_md_hash=h(skill_md_text),
                 agents_bundle_hash=h(agents_bundle_text),

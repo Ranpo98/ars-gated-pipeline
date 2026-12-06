@@ -77,7 +77,7 @@ On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, o
 | Model | `gpt-6.2-astra`, reasoning effort medium | `claude-opus-5-5` through LiteLLM, reasoning effort medium |
 | Stages completed | 1 RESEARCH, 2 WRITE, 6 SUMMARY | 1 RESEARCH, 2 WRITE, 6 SUMMARY |
 | Stopped at | Stage 2.5 integrity gate | Stage 2.5 integrity gate |
-| Draft | Evaluation protocol, about 1,300 words, 4 references | Evaluation protocol, about 4,950 words, 26 references |
+| Draft | Evaluation protocol, about 1,270 words, 4 references | Evaluation protocol, about 4,680 words, 26 references |
 | Citations checked by Semantic Scholar | 0 of 4 verified, 4 lookups unavailable | 8 of 26 verified, 18 lookups unavailable |
 | Integrity report | FAIL. Citation existence, citation context and verbatim overlap could not be confirmed without source records. One minor note on protocol details. | FAIL. Citation existence could not be confirmed without source records. Minor notes on truncated author lists, an uncited opening claim and an overstated provenance note. |
 | Failure modes | M1 blocks with insufficient evidence. M2 and M4 insufficient evidence, non-blocking. Others clear. | M1 blocks with insufficient evidence. M2 insufficient evidence, non-blocking. Others clear. |
@@ -87,6 +87,8 @@ On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, o
 | Wall time | 5 minutes | 18 minutes, mostly citation lookups with retries |
 
 Both runs stopped where the gates are meant to stop a draft. Neither draft reports results, since there is no experiment behind them, so the integrity agent could not clear M1 (a bug that passes AI self-review), and most citation lookups were rate limited. Neither run reached review, revision or formatting. Those stages are covered by the tests and the offline stress cases.
+
+Draft word counts were measured from the section text. The Claude draft describes itself as a pre-registered protocol; nothing was registered.
 
 Earlier live attempts on the same day found four problems, which are fixed in this version.
 
@@ -101,6 +103,7 @@ Earlier live attempts on the same day found four problems, which are fixed in th
 - Citation checking reads bibliography entries and `cited_keys`. It does not extract citations from draft prose or compare a body claim with its source.
 - Title similarity uses a 0.70 threshold. A changed claim can retain a similar title and pass. Year breaks ties but is not validated. Authors and DOI are not checked in the full pipeline. The DOI mismatch branch is only in the standalone matcher.
 - An unavailable Semantic Scholar lookup counts as unverified and blocks. A 429 response gets up to five attempts. There is no web search fallback, so without an `S2_API_KEY` most lookups in a live run can be unavailable.
+- The integrity agent sees the draft and bibliography, not the Semantic Scholar results. Its own NOT_FOUND notes are its judgment; the citation gate decision comes from the lookups.
 - The integrity and failure mode rules evaluate agent reports. A false clean report can pass. The word overlap helper is tested but not wired into the pipeline.
 - Writer and reviewer calls are separate. The writer check matches known fingerprints of this pipeline's own scoring rubric and registered exact Layer3 text. It does not detect paraphrased leaks.
 - Live LLM output is not byte reproducible. The Stage 6 record stores configuration hashes, not a replay guarantee. Model or schema exceptions can end a run before that summary.

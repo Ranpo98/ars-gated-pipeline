@@ -93,7 +93,7 @@ async def run_stress() -> int:
         r.stopped_at == c.expected_stop and r.finalized == (not c.expected_stop)
         for c, r in zip(cases, results)
     )
-    row = "{:<26}  {:<19}  {:<25}  {}"
+    row = "{:<26}  {:<19}  {:<37}  {}"
     print("ARS-Port stress test: fake model output only, no live model run")
     print("Exit 0 = reached FINALIZE, exit 2 = stopped by a gate")
     print(f"All cases ended as expected: {'yes' if as_expected else 'NO'}\n")

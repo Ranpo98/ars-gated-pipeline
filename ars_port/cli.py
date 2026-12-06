@@ -128,6 +128,9 @@ def _cmd_demo() -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(prog="ars", description="ARS-Port academic research pipeline")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("agents", help="list the agent registry")

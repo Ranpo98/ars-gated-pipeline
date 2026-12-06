@@ -29,10 +29,6 @@ class Settings:
     )
     s2_api_key: str | None = field(default_factory=lambda: os.getenv("S2_API_KEY") or None)
     s2_base_url: str = "https://api.semanticscholar.org/graph/v1"
-    # Score-trajectory regression threshold (per-dimension delta, 1-5 scale)
-    regression_delta: int = -3
-    # Early stop: overall delta < 3 and no P0
-    early_stop_delta: int = 3
     # Hard cap on revision loops
     max_revision_loops: int = 2
 
