@@ -52,7 +52,7 @@ Dependency installation may contact a package index. The tests and stress cases 
 
 ## Live run
 
-Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in `.env`. The example disables SDK tracing. `ARS_MODEL` can override the default `gpt-5.5` in `ars_port/config.py`. `ARS_REASONING_EFFORT` (for example `medium`) sets the reasoning effort for reasoning models; when it is set, the per-agent temperature is not sent. `ARS_OMIT_TEMPERATURE=1` leaves out the temperature for models that do not accept one. Other providers can be used through the SDK LiteLLM extension (`pip install "openai-agents[litellm]"`), for example `ARS_MODEL=litellm/anthropic/<model>` with `ANTHROPIC_API_KEY` set. `S2_API_KEY` is optional.
+Copy `.env.example` to `.env` and set `OPENAI_API_KEY` in `.env`. The example disables SDK tracing. `ARS_MODEL` can override the default `gpt-5.5` in `ars_port/config.py`. `ARS_REASONING_EFFORT` (for example `medium`) sets the reasoning effort for reasoning models; when it is set, the per-agent temperature is not sent. `ARS_OMIT_TEMPERATURE=1` leaves out the temperature for models that do not accept one. Other providers can be used through the SDK LiteLLM extension (`pip install "openai-agents[litellm]==0.17.2" "openai==2.37.0"`, pinned because the unpinned extra upgrades `openai`), for example `ARS_MODEL=litellm/anthropic/<model>` with `ANTHROPIC_API_KEY` set. `S2_API_KEY` is optional.
 
 Windows
 
@@ -77,7 +77,7 @@ On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, o
 | Model | `gpt-6.2-astra`, reasoning effort medium | `claude-opus-5-5` through LiteLLM, reasoning effort medium |
 | Stages completed | 1 RESEARCH, 2 WRITE, 6 SUMMARY | 1 RESEARCH, 2 WRITE, 6 SUMMARY |
 | Stopped at | Stage 2.5 integrity gate | Stage 2.5 integrity gate |
-| Draft | Evaluation protocol, about 1,270 words, 4 references | Evaluation protocol, about 4,680 words, 26 references |
+| Draft | Evaluation protocol, about 1,260 words, 4 references | Evaluation protocol, about 4,660 words, 26 references |
 | Citations checked by Semantic Scholar | 0 of 4 verified, 4 lookups unavailable | 8 of 26 verified, 18 lookups unavailable |
 | Integrity report | FAIL. Citation existence, citation context and verbatim overlap could not be confirmed without source records. One minor note on protocol details. | FAIL. Citation existence could not be confirmed without source records. Minor notes on truncated author lists, an uncited opening claim and an overstated provenance note. |
 | Failure modes | M1 blocks with insufficient evidence. M2 and M4 insufficient evidence, non-blocking. Others clear. | M1 blocks with insufficient evidence. M2 insufficient evidence, non-blocking. Others clear. |
@@ -86,7 +86,7 @@ On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, o
 | Cost | US$0.36, the increase on the OpenAI usage page during this run | About US$1.06, computed from the logged tokens at list price (US$4 and US$20 per million input and output tokens). The console bill does not separate this run. |
 | Wall time | 5 minutes | 18 minutes, mostly citation lookups with retries |
 
-Both runs stopped where the gates are meant to stop a draft. Neither draft reports results, since there is no experiment behind them, so the integrity agent could not clear M1 (a bug that passes AI self-review), and most citation lookups were rate limited. Neither run reached review, revision or formatting, so no live run has yet passed Stage 2.5; Stages 3 to 5 are covered only by the tests and the offline stress cases with a fake model. The provider reported reasoning tokens for two of the six GPT calls (364 and 159) and none for the others.
+Both runs stopped at the Stage 2.5 integrity gate for two reasons. Most citation lookups were unavailable without an `S2_API_KEY` (earlier attempts that day received HTTP 429 responses), and unavailable lookups block. The drafts are protocols with no experiment or run logs behind them, so the integrity agent could not clear M1 (a bug that passes AI self-review). Neither run reached review, revision or formatting, so no live run has yet passed Stage 2.5; Stages 3 to 5 are covered only by the tests and the offline stress cases with a fake model. The provider reported reasoning tokens for two of the six GPT calls (364 and 159) and none for the others.
 
 Draft word counts were measured from the section text. The Claude draft describes itself as a pre-registered protocol; nothing was registered.
 

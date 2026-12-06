@@ -7,7 +7,7 @@
   python -m ars_port.cli demo                offline demo of the 5 safeguards against common failures
   python -m ars_port.cli stress              fault injection through the gates (fake model output)
 
-Without OPENAI_API_KEY the CLI falls back to dry-run: the LLM stages produce stub
+Without OPENAI_API_KEY and without a litellm/ model, the CLI falls back to dry-run: the LLM stages produce stub
 artifacts, and the gates that the pipeline enforces run on them.
 """
 from __future__ import annotations

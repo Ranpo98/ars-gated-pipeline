@@ -1,7 +1,7 @@
 """Single-step agent runner.
 
 Wraps Runner.run from openai-agents:
-- OPENAI_API_KEY is set and not dry_run → call the real LLM
+- live settings (OPENAI_API_KEY, or a litellm/ model) and not dry_run → call the real LLM
 - model_for is given → real SDK Runner with a local model (no network, no tracing upload)
 - otherwise → dry-run: produce deterministic stub artifacts (so the full pipeline and all deterministic gates run offline)
 
