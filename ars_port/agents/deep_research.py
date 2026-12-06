@@ -33,7 +33,7 @@ DEEP_RESEARCH: dict[str, AgentSpec] = {
         "source_verification", "Source-Verifier", "source verification",
         "Fact-checking + evidence grading (pyramid: Level I systematic review/meta-analysis … VII expert opinion) "
         "+ screening against the 12 red flags of predatory journals. First check Semantic Scholar (Tier 0) "
-        "and use the verify_citation_tool tool to confirm existence.",
+        "and rely on the Python citation check (Semantic Scholar lookup) to confirm existence.",
     ),
     "synthesis": spec(
         "synthesis", "Synthesizer", "synthesis",

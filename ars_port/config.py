@@ -36,6 +36,11 @@ class Settings:
     def has_openai(self) -> bool:
         return bool(self.openai_api_key)
 
+    @property
+    def live(self) -> bool:
+        """Live model calls: an OpenAI key, or a LiteLLM model (its provider key is read by LiteLLM)."""
+        return self.has_openai or self.model.startswith("litellm/")
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

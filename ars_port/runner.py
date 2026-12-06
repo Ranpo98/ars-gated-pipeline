@@ -35,7 +35,7 @@ class AgentRunner:
         s = get_settings()
         self.model_for = model_for
         # No key: fall back to dry-run automatically
-        self.dry_run = (not s.has_openai) if dry_run is None else dry_run
+        self.dry_run = (not s.live) if dry_run is None else dry_run
         if model_for is not None:
             self.dry_run = False
 

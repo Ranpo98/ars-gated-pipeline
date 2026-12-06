@@ -98,7 +98,7 @@ async def run_stress() -> int:
     print("Exit 0 = reached FINALIZE, exit 2 = stopped by a gate")
     print(f"All cases ended as expected: {'yes' if as_expected else 'NO'}\n")
     print(row.format("Injected fault", "Stopped at", "Reason", "Exit"))
-    print(row.format("-" * 26, "-" * 19, "-" * 25, "----"))
+    print(row.format("-" * 26, "-" * 19, "-" * 37, "----"))
     for case, result in zip(cases, results):
         print(row.format(case.label, result.stopped_at or "reached FINALIZE",
                          result.stop_reason or case.note, result.exit_code))

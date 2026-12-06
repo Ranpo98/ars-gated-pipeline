@@ -1,6 +1,6 @@
 # Academic research pipeline sample
 
-This repository ports Cheng-I Wu's Academic Research Skills, a Claude Code skill pack, into a Python research pipeline built with openai-agents-python. It does not need the original runtime. Python fixes the order of work and computes gate decisions from structured reports and citation results. The rules are deterministic and can be tested offline. They still depend on the quality of agent reports and citation lookup results.
+This repository (ARS-Port in the code) ports Cheng-I Wu's Academic Research Skills, a Claude Code skill pack, into a Python research pipeline built with openai-agents-python. It does not need the original runtime. Python fixes the order of work and computes gate decisions from structured reports and citation results. The rules are deterministic and can be tested offline. They still depend on the quality of agent reports and citation lookup results.
 
 ## How a full run works
 
@@ -66,11 +66,11 @@ Linux
 ./.venv/bin/python -m ars_port.cli plan "Your research topic"
 ```
 
-Without `OPENAI_API_KEY`, `plan` uses stub artifacts. A live run calls the model and queries Semantic Scholar for each bibliography entry at both integrity stages.
+Without `OPENAI_API_KEY` and without a `litellm/` model, `plan` uses stub artifacts and says so. A live run calls the model and queries Semantic Scholar for each bibliography entry at both integrity stages.
 
 ## Results of the live runs
 
-On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, on the same topic and the same code. The topic was "How stable are leaderboard rankings of LLM agents on machine learning engineering tasks when the backbone model is swapped?" No `S2_API_KEY` was set. The agent outputs, the stage summary and per-call token counts are in `live_runs/2026-12-05/`.
+On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, on the same topic and the same code. The topic was "How stable are leaderboard rankings of LLM agents on machine learning engineering tasks when the backbone model is swapped?" No `S2_API_KEY` was set. The agent outputs, the stage summary and per-call token counts are in `live_runs/2026-12-05/`; they were recorded with `scripts/record_live_run.py`.
 
 | | GPT | Claude |
 |---|---|---|
@@ -83,10 +83,10 @@ On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, o
 | Failure modes | M1 blocks with insufficient evidence. M2 and M4 insufficient evidence, non-blocking. Others clear. | M1 blocks with insufficient evidence. M2 insufficient evidence, non-blocking. Others clear. |
 | Editorial decision | None, because review was not reached | None, because review was not reached |
 | Model calls and tokens | 6 calls, 11,130 input and 6,452 output | 6 calls, 60,117 input and 40,980 output |
-| Cost | US$0.36, from the OpenAI usage page | About US$1.06, computed from the logged tokens at list price (US$4 and US$20 per million input and output tokens). The console bill does not separate this run. |
+| Cost | US$0.36, the increase on the OpenAI usage page during this run | About US$1.06, computed from the logged tokens at list price (US$4 and US$20 per million input and output tokens). The console bill does not separate this run. |
 | Wall time | 5 minutes | 18 minutes, mostly citation lookups with retries |
 
-Both runs stopped where the gates are meant to stop a draft. Neither draft reports results, since there is no experiment behind them, so the integrity agent could not clear M1 (a bug that passes AI self-review), and most citation lookups were rate limited. Neither run reached review, revision or formatting. Those stages are covered by the tests and the offline stress cases.
+Both runs stopped where the gates are meant to stop a draft. Neither draft reports results, since there is no experiment behind them, so the integrity agent could not clear M1 (a bug that passes AI self-review), and most citation lookups were rate limited. Neither run reached review, revision or formatting, so no live run has yet passed Stage 2.5; Stages 3 to 5 are covered only by the tests and the offline stress cases with a fake model. The provider reported reasoning tokens for two of the six GPT calls (364 and 159) and none for the others.
 
 Draft word counts were measured from the section text. The Claude draft describes itself as a pre-registered protocol; nothing was registered.
 
@@ -110,6 +110,6 @@ Earlier live attempts on the same day found four problems, which are fixed in th
 
 ## Provenance
 
-Based on Academic Research Skills by Cheng-I Wu (CC BY-NC 4.0). I designed the port, the gates and the tests, and implemented them with the help of AI coding assistants.
+Based on [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills) by Cheng-I Wu (CC BY-NC 4.0). I designed the port, the gates and the tests, and implemented them with the help of AI coding assistants.
 
 See `NOTICE.md` for changes and `LICENSE` for license terms.

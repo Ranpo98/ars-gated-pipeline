@@ -40,7 +40,7 @@ async def _cmd_plan(topic: str, *, lit_only: bool = False) -> int:
     from .pipeline import ResearchPipeline
 
     s = get_settings()
-    mode = "real LLM" if s.has_openai else "DRY-RUN (no OPENAI_API_KEY; the safeguards are still verified)"
+    mode = f"real LLM ({s.model})" if s.live else "DRY-RUN (no model key; stub artifacts, the safeguards are still exercised)"
     print(f"Run mode: {mode}\nTopic: {topic}\n{'-' * 50}")
     pipe = ResearchPipeline(paper_id="cli-paper")
     if lit_only:
@@ -50,6 +50,8 @@ async def _cmd_plan(topic: str, *, lit_only: bool = False) -> int:
         return 0
     res = await pipe.run_full(topic)
     print(res.summary())
+    if not s.live:
+        print("Note: this was a dry run on stub artifacts; no model output was checked.")
     return res.exit_code
 
 
