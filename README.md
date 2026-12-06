@@ -79,7 +79,7 @@ On 2026-12-05 I ran `plan` once with a GPT model and once with a Claude model, o
 | Stopped at | Stage 2.5 integrity gate | Stage 2.5 integrity gate |
 | Draft | Evaluation protocol, about 1,260 words, 4 references | Evaluation protocol, about 4,660 words, 26 references |
 | Citations checked by Semantic Scholar | 0 of 4 verified, 4 lookups unavailable | 8 of 26 verified, 18 lookups unavailable |
-| Integrity report | FAIL. Citation existence, citation context and verbatim overlap could not be confirmed without source records. One minor note on protocol details. | FAIL. Citation existence could not be confirmed without source records. Minor notes on truncated author lists, an uncited opening claim and an overstated provenance note. |
+| Integrity report | FAIL. Citation existence, citation context and verbatim overlap could not be confirmed without source records. One minor note on protocol details. | FAIL. Citation existence could not be confirmed without source records. Minor notes on truncated author lists, an uncited opening claim, an overstated provenance note and unconfirmed claim characterizations. |
 | Failure modes | M1 blocks with insufficient evidence. M2 and M4 insufficient evidence, non-blocking. Others clear. | M1 blocks with insufficient evidence. M2 insufficient evidence, non-blocking. Others clear. |
 | Editorial decision | None, because review was not reached | None, because review was not reached |
 | Model calls and tokens | 6 calls, 11,130 input and 6,452 output | 6 calls, 60,117 input and 40,980 output |

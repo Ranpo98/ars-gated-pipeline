@@ -1,4 +1,4 @@
-"""Safeguard #3, anti-sycophancy protocol: DA rebuttal scoring 1-5 + no consecutive concessions + score-trajectory regression."""
+"""Safeguard #4, anti-sycophancy protocol: DA rebuttal scoring 1-5 + no consecutive concessions + score-trajectory regression."""
 from ars_port.mechanisms.anti_sycophancy import (
     DevilsAdvocateLedger,
     RebuttalAction,

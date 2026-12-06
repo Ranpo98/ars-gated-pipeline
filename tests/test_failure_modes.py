@@ -1,4 +1,4 @@
-"""Safeguard #2b, 7-mode failure checklist: M1-M7 state machine + block/override."""
+"""Safeguard #3, 7-mode failure checklist: M1-M7 state machine + block/override."""
 import pytest
 
 from ars_port.mechanisms.failure_modes import (
