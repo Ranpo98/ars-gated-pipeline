@@ -42,11 +42,15 @@ Windows
 py -3 scripts/run_all.py
 ```
 
-Linux
+macOS / Linux
 
 ```bash
 python3 scripts/run_all.py
 ```
+
+If the default Python is older than 3.10, name a newer one, for example `py -3.11` on Windows or `python3.11` on macOS and Linux.
+
+On Debian or Ubuntu, `python3 -m venv` needs the `python3-venv` package. If a run failed before that package was installed, delete the `.venv` folder and run the command again.
 
 Dependency installation may contact a package index. The tests and stress cases need no API key. Stress uses the real SDK runner with a local fake model and an offline citation fixture. It includes a changed title that passes and exposes a known limit.
 
@@ -60,7 +64,7 @@ Windows
 .\.venv\Scripts\python.exe -m ars_port.cli plan "Your research topic"
 ```
 
-Linux
+macOS / Linux
 
 ```bash
 ./.venv/bin/python -m ars_port.cli plan "Your research topic"

@@ -32,12 +32,12 @@ class IsolationBreach(RuntimeError):
 class PipelineContext:
     """Shared application state passed to Runner.run(context=...).
 
-    Holds only Layer1/2 dependencies and tool clients. **Never** holds rubric/gold (Layer3).
+    Holds only Layer1/2 dependencies and tool clients. It never holds rubric/gold (Layer3).
     """
 
     paper_id: str
     tracker: StateTracker
-    s2_client: Any = None  # SemanticScholarClient (injected at runtime)
+    s2_client: Any = None  # CitationVerifier (injected at runtime)
 
     # Call counters, used to show that the writer and reviewer are called separately
     writer_calls: int = 0

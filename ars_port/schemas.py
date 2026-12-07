@@ -1,8 +1,8 @@
-"""12 cross-stage data contracts (handoff schemas).
+"""Typed handoff schemas between pipeline stages.
 
-Corresponds to ARS's shared/handoff_schemas.md. Every agent produces/consumes these Schemas;
-a missing required field triggers HANDOFF_INCOMPLETE. These models also serve as the
-`output_type` of openai-agents, forcing the LLM to return a strongly typed structure.
+Adapted from ARS shared/handoff_schemas.md. Numbers follow that file where a schema exists there;
+2b is added here, and Schemas 9, 11 and 12 are not used. Agents that return structured output
+use these models as their openai-agents `output_type`, so the SDK validates the returned structure.
 """
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
 """Academic research pipeline (orchestrated in code).
 
-Design basis (findings from researching openai-agents): a deterministic flow with 30+ agents and
-multiple gates should be driven by Python control flow, with the SDK only executing single steps.
+Design: the stage order and the gates are fixed in Python control flow, and the SDK only executes
+single agent steps.
 One independent Runner.run per agent step gives separate call contexts. Mandatory gates are blocking
 function calls, not prompt suggestions.
 
